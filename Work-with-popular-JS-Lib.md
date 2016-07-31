@@ -6,7 +6,7 @@ Think below code at head of your page:
 var obj = {
   '.nav': {
     '.item': {
-      color: 'blue'
+      color: 'blue',
       '&.active': {
         color: 'red'
       }
