@@ -88,14 +88,24 @@ Without above repo, you can just use mithril natively as below:
 var component = {
   controller: function () {
     this.result = cssobj(obj)
+    this.updateCSS = () => {
+      obj['.nav'].fontSize = '34px'
+      this.reuslt.update()
+    }
   },
   view: function (ctrl) {
-    return m(ctrl.result.mapSel('li.nav'),
-             {
-               class: ctrl.result.mapClass('!news item active')
-             },
-             'cssobj is awesome!'
-            )
+    var result = ctrl.result
+    return m (
+      result.mapSel('ul.nav'),
+      m (
+        result.mapSel('li.item'),
+        {
+          class: result.mapClass('!news item active'),
+          onclick: ctrl.updateCSS
+        },
+        'cssobj is awesome!'
+      )
+    )
   }
 }
 
