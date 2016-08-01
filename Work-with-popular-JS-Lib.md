@@ -30,17 +30,13 @@ You may want to use with:
 
 ```javascript
 // get result from cssobj
-var result = cssobj(obj)
-var localResult = cssobj(obj, {local: true})
+var result = cssobj(obj, {local: true})
 
-// no local class names
-$('.nav .item').append(...)
-$(dom).addClass('news active')
+// get local selector
+$(result.mapSel('.nav .item')).append(...)
 
-
-// with local class names
-$(localResult.mapSel('.nav .item')).append(...)
-$(dom).addClass(localResult.mapClass('!news active'))
+// get local class list
+$('div').addClass(result.mapClass('!news item active'))
 ```
 
 ## ReactJS
