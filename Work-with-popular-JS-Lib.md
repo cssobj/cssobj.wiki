@@ -167,4 +167,40 @@ new Vue({
 })
 ```
 
+## Angular 1
+
+Angular has more power to work with cssobj.
+
+[fiddle demo](https://jsfiddle.net/futurist/2p420ykL/)
+
+**HTML**
+```html
+<div ng-app>
+  <div ng-controller="CssobjCtrl">
+    <ul ng-class="mapClass('nav')" ng-click="updateCSS()">
+      <li ng-class="mapClass('!news item active')">[+ click me +] cssobj is awesome!</li>
+    </ul>
+  </div>
+</div>
+```
+
+**JS**
+```javascript
+function CssobjCtrl($scope) {
+  var result = cssobj(obj, {
+    local: true
+  })
+
+  $scope.updateCSS = function() {
+    obj['.nav'].fontSize = '34px'
+    result.update()
+  }
+
+  $scope.mapClass = function(list) {
+    return result.mapClass(list)
+  }
+
+}
+```
+
 
