@@ -53,14 +53,23 @@ class App extends React.Component {
       obj: obj,
       result: cssobj(obj, {local: props.local })
     }
+    this.updateCSS = this.updateCSS.bind(this)
+  }
+
+  updateCSS () {
+    this.state.obj['.nav'].fontSize = '34px'
+    this.state.result.update()
   }
 
   render () {
+    var result = this.state.result
     return (
-        // .news is global css, .item .active is in cssobj local names
-        <div className={this.state.result.mapClass('!news item active')} >
+      // .news is global css, .item .active is in cssobj local names
+      <div className={result.mapClass('nav')} onClick={this.updateCSS}>
+        <div className={result.mapClass('!news item active')}>
           Hello cssobj in ReactJS!
         </div>
+      </div>
     )
   }
 }
