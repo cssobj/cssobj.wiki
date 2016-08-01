@@ -88,7 +88,7 @@ Without above repo, you can just use mithril natively as below:
 var component = {
   controller: function () {
     var self = this
-    this.result = cssobj(obj)
+    this.result = cssobj(obj, {local:true})
     this.updateCSS = () => {
       obj['.nav'].fontSize = '34px'
       self.result.update()
