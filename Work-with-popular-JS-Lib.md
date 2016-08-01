@@ -4,6 +4,7 @@
  - [ReactJS](#reactjs)
  - [Mithril](#mithril)
  - [Vue](#vue)
+ - [Angular 1](#angular-1)
 
 
 Think below code at head of your page:
