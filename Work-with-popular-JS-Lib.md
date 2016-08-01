@@ -113,3 +113,52 @@ var component = {
 m.mount(document.getElementById('container'), component)
 
 ```
+
+## Vue
+
+**cssobj** can use in Vue component for better capsulation.
+
+[fiddle demo](https://jsfiddle.net/futurist/22y6vm02/5/)
+
+**HTML**
+```html
+<template id="my-template">
+  <ul class="{{'nav' | mapClass}}" @click="updateCSS">
+    <li class="{{'!news item active' | mapClass}}">cssobj is awesome!</li>
+  </ul>
+</template>
+
+<div id="app">
+  <my-component></my-component>
+</div>
+```
+
+**JS**
+```javascript
+// register a custom filter
+Vue.filter('mapClass', function (value) {
+  return this.result.mapClass(value)
+})
+
+// you component here
+Vue.component('my-component', {
+  template: '#my-template',
+  data: function () {
+    return {
+      result: cssobj(obj, {local: true})
+    }
+  },
+  methods: {
+    updateCSS: function () {
+      obj['.nav'].fontSize = '34px'
+      this.result.update()
+    }
+  }
+})
+
+new Vue({
+  el: '#app'
+})
+```
+
+
