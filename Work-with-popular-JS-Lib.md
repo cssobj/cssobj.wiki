@@ -41,6 +41,8 @@ $(dom).addClass(localResult.mapClass('!news active'))
 
 You can just set cssobj into state in your component.
 
+[fiddle demo](https://jsfiddle.net/futurist/vk9uu520/)
+
 ```javascript
 import React from 'react'
 import ReactDOM from 'react-dom'
@@ -84,6 +86,8 @@ For mithril, please check this repo: [cssobj-mithril](https://github.com/cssobj/
 
 Without above repo, you can just use mithril natively as below:
 
+[fiddle demo](https://jsfiddle.net/futurist/ppof3fhv/)
+
 ```javascript
 var component = {
   controller: function () {
@@ -118,7 +122,7 @@ m.mount(document.getElementById('container'), component)
 
 **cssobj** can use in Vue component for better capsulation.
 
-[fiddle demo](https://jsfiddle.net/futurist/22y6vm02/5/)
+[fiddle demo](https://jsfiddle.net/futurist/22y6vm02/)
 
 **HTML**
 ```html
