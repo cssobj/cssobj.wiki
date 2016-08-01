@@ -87,10 +87,11 @@ Without above repo, you can just use mithril natively as below:
 ```javascript
 var component = {
   controller: function () {
+    var self = this
     this.result = cssobj(obj)
     this.updateCSS = () => {
       obj['.nav'].fontSize = '34px'
-      this.reuslt.update()
+      self.result.update()
     }
   },
   view: function (ctrl) {
