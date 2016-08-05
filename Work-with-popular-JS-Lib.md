@@ -5,6 +5,7 @@
  - [Mithril](#mithril)
  - [Vue](#vue)
  - [Angular 1](#angular-1)
+ - [Angular 2](#angular-2)
 
 
 Think below code at head of your page:
@@ -203,5 +204,10 @@ function CssobjCtrl($scope) {
 
 }
 ```
+
+## Angular 2
+
+Oh, the author don't use **typescript**, someone can help **cssobj** work with Angular 2?
+
 
 
