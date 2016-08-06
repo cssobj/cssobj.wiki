@@ -207,7 +207,9 @@ function CssobjCtrl($scope) {
 
 ## Angular 2
 
-Oh, the author don't use **typescript**, someone can help **cssobj** work with Angular 2?
+Contribution welcome :)
+
+
 
 
 
