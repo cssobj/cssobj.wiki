@@ -122,6 +122,12 @@ will be
 
 `{p: { fontSize : function(prev, node, result){return '16px'} } }` => `p {font-size: 16px}`
 
+If the function return an **Object**, it will be merged into current css props.
+
+`{p: { fontSize : function(prev, node, result){return {color: 'red', border:0} } } }` => `p { color: red; border: 0; }`
+
+See the related plugin: [cssobj-plugin-replace](https://github.com/cssobj/cssobj-plugin-replace)
+
 ## 5. CSSOBJ Directives
 
 A **directive** start with <kbd>$</kbd> char, and **never be rendered**, native support below **directives**:
