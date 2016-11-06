@@ -12,16 +12,20 @@ The object format for **cssobj** is as below:
 
 ## 3. **CSS selector** rule
 
- 1. Normal object **key** will be combined with **parent key** with 1 space.<br><br>
+ - 1 Normal object **key** will be combined with **parent key** with 1 space.
+
 `{ ul: { 'li:active': {} } }` => `'ul li:active'`
 
- 2. Any `'&'` will be replaced by parent selector; <kbd>\\&</kbd> will be escaped as `'&'`.<br><br>
+ - 2 Any `'&'` will be replaced by parent selector; <kbd>\\&</kbd> will be escaped as `'&'`.
+
 `{li: { '&[title="x\\&y"]': {} } }` => `'li li[title="x&y"]'`
 
- 3. `','` will be combined with **parent key** seperatedly.<br><br>
+ - 3 `','` will be combined with **parent key** seperatedly.
+
 `{li: { 'p,span': {} } }` => `'li p, li span'`
 
- 4. If the key start with `@media`, then:<br><br>
+ - 4 If the key start with `@media`, then:
+
 ### all `@media` will be escaped as **top level** rule
 
 ```javascript
@@ -70,11 +74,14 @@ will be:
 
 ## 4. CSS property and value rule
 
- - 1 If value is not **object like** (`Array|Object`), then the **key** will act as **CSS property**
+  - 1 If value is not **object like** (`Array|Object`), then the **key** will act as **CSS property**
 
- - 2 The property key is **camelCased**<br><br>
+  - 2 The property key is **camelCased**
+
 `{p: { fontSize : '16px' } }` => `p {font-size: 16px}`
-<br>This keep cssobj work as tested, think below<br><br>
+
+This keep cssobj work as tested, think below
+
 ```javascript
 // avoid using below:
 obj.p['font-size'] = '18px'
@@ -85,11 +92,12 @@ obj.p.fontSize = '18px'
 // float is still float:
 obj.p.float = 'left'
 ```
-<br>See [List of CSS Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Properties_Reference), except for, using `float` instead of `cssFloat`.
 
- - 3 Valid literal value type is `String`, `Number`, and will rendered **AS IS**. Also accept [Function Value](#s4-5)
+See [List of CSS Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Properties_Reference), except for, using `float` instead of `cssFloat`.
 
- - 4 If value type is `Array`, and it's first value is `String|Number`, then [the value will expanded](properties-with-multiple-values.md)
+  - 3 Valid literal value type is `String`, `Number`, and will rendered **AS IS**. Also accept [Function Value](#s4-5)
+
+  - 4 If value type is `Array`, and it's first value is `String|Number`, then [the value will expanded](properties-with-multiple-values.md)
 
 ```javascript
 {
@@ -110,7 +118,8 @@ will be
 }
 ```
 
- - 5 <a name="s4-5"></a>If value type is `Function`, then the function will be evaluated with signature: `function(prev, node, result){}`<br><br>
+  - 5 <a name="s4-5"></a>If value type is `Function`, then the function will be evaluated with signature: `function(prev, node, result){}`
+
 `{p: { fontSize : function(prev, node, result){return '16px'} } }` => `p {font-size: 16px}`
 
 ## 5. CSSOBJ Directives
