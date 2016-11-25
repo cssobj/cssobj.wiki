@@ -8,7 +8,7 @@
 
 - [Usage & Example](https://github.com/cssobj/cssobj/wiki/Usage-&-Example)
 
-- [Usage & Example](https://github.com/cssobj/cssobj/wiki/API)
+- [API](https://github.com/cssobj/cssobj/wiki/API)
 
 - [Working with popular JS Lib](https://github.com/cssobj/cssobj/wiki/Work-with-popular-JS-Lib)
 
