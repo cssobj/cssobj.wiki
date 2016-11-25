@@ -6,5 +6,7 @@
 
 - [Dynamically update css](https://github.com/cssobj/cssobj/wiki/Dynamically-update-css)
 
+- [Usage & Example](https://github.com/cssobj/cssobj/wiki/Usage-&-Example)
+
 - [Working with popular JS Lib](https://github.com/cssobj/cssobj/wiki/Work-with-popular-JS-Lib)
 
