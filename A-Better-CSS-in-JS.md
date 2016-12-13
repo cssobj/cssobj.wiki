@@ -1,6 +1,7 @@
+
 Parse CSS Selector in JS is not easy, think below problems:
 
-1. CSS Selector can contain most of the unicode, it's valid. So should avoid using **Unicode Unsafe RegExp**,
+### CSS Selector can contain most of the unicode, it's valid. So should avoid using **Unicode Unsafe RegExp**,
   [Some Test](https://mathiasbynens.be/notes/es6-unicode-regex) may failed, example:
 
   ```Javascript
@@ -13,7 +14,7 @@ Parse CSS Selector in JS is not easy, think below problems:
   
   Better way is to avoid using RegExp to parse CSS, that is the safe way.
 
-2. Should split `,` (comma) right:
+### Should split `,` (comma) right:
 
   ```Javascript
   { 'div, p[title="you,me"]': { color: 'red' } }
@@ -23,7 +24,7 @@ Parse CSS Selector in JS is not easy, think below problems:
   
   The right way is using a [small parser](https://github.com/cssobj/cssobj-helper/blob/445712ec1d5ad63b0572dc89c013605d8e93f433/dist/cssobj-helper.amd.js#L96), to filter special cases.
   
-3. Should replace `&` char right:
+### Should replace `&` char right:
 
   ```Javascript
   {
