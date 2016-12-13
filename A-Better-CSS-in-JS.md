@@ -1,7 +1,10 @@
 
 Parse CSS Selector in JS is not easy, think below problems:
 
-### CSS Selector can contain most of the unicode, it's valid. So should avoid using **Unicode Unsafe RegExp**,
+
+### Should avoid using **Unicode Unsafe RegExp**,
+
+  CSS Selector can contain most of the unicode, so
   [Some Test](https://mathiasbynens.be/notes/es6-unicode-regex) may failed, example:
 
   ```Javascript
