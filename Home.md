@@ -12,3 +12,8 @@
 
 - [Working with popular JS Lib](https://github.com/cssobj/cssobj/wiki/Work-with-popular-JS-Lib)
 
+- [Working with Stream](https://github.com/cssobj/cssobj/wiki/Working-With-Stream)
+
+- [A Better CSS in JS](https://github.com/cssobj/cssobj/wiki/A-Better-CSS-in-JS)
+
+
