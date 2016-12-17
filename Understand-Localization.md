@@ -68,7 +68,7 @@ There're **2** way get your finally names: `result.mapClass` and `result.mapSel`
 
 ### `result.mapClass` map to **classList**
 
-  What is `classList`? Think `<div className='a b c'`, the `a b c` is a `classList`: **no dot** in front, and **space seperated**
+  What is `classList`? Think `<div className='a b c'`, the `a b c` is a `classList`: **no dot** in front, **space seperated**
 
   Use `result.mapClass` get `classList` in your MVC application
 
@@ -105,6 +105,7 @@ There're **2** way get your finally names: `result.mapClass` and `result.mapSel`
 
   // get localized selector
   $( result.mapSel('ul.nav li') ).hide()
+  // => $('ul.nav_i3e8bsj_ li').hide()
   ```
 
 - **hyperscript**
@@ -114,6 +115,7 @@ There're **2** way get your finally names: `result.mapClass` and `result.mapSel`
 
   // get localized selector
   h( result.mapSel('div.menu') , h( result.mapSel('ul.!nav') , ...))
+  // => h('div.menu_i3e8bsj_', h('ul.nav', ...))
   ```
 
   Also, you can add the escape sign: **!** in front of class to force it use **global space**, cssobj won't touch the name
