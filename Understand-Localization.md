@@ -58,8 +58,80 @@ So object `{ '.nav': {}, '.active': {}, '.item': {} }` will be localized as:
 
 Your team can share a common table to define some class as global map, others will become local map
 
+## Get The Localized Names
+
+It's not right to simply using **classname** <kbd>+</kbd> **space** to get the finally class name, since the existing of `localNames`
+
+But if you don't use `localNames`, above way is roughly right
+
+There're **2** way get your finally names: `result.mapClass` and `result.mapSel` function
+
+### `result.mapClass` map to **classList**
+
+  What is `classList`? It's same as `className='a b c'`, the `a b c` part is a `classList`, **no dot** in front, and **space seperated**
+
+  Use `result.mapClass` to get `classList` in your MVC application, like **React**, **Vue**, **Angular**, **Mithril** etc.
+
+  ```Javascript
+  const html = <div className={result.mapClass('classA classB classC')}></div>
+  ```
+
+  The conterpart HTML
+
+  ```html
+  <div class="classA_i3e8bsj_ classB_i3e8bsj_ classC_i3e8bsj_"></div>
+  ```
+
+  You can add escape sign: **!** in front of a class, to **escape** the class from transform, say, using **global** name space
+
+  If using `result.mapClass('classA !classB classC')`, the result:
+
+  ```html
+  <div class="classA_i3e8bsj_ classB classC_i3e8bsj_"></div>
+  ```
+
+  **Notice**: When add **!**, you should also add that in your source object
+
+  `obj = { '.classA':{}, '.!classB':{}, '.classC':{} }`
+
+### `result.mapSel` map to **selector**
+
+  What is `selector`? `$` of **jQuery** use `selector` to work, most of modern MVC lib use something like [hyperscript](https://github.com/dominictarr/hyperscript) to represent markup, the syntax is a **subset** of `selector`
+
+- **jQuery**
+
+  ```
+  $('ul.nav li').hide()
+
+  // get localized selector
+  $( result.mapSel('ul.nav li') ).hide()
+  ```
+
+- **hyperscript**
+
+  ```Javascript
+  h('div.menu', h('ul.nav', ...))
+
+  // get localized selector
+  h( result.mapSel('div.menu') , h( result.mapSel('ul.!nav') , ...))
+  ```
+
+  Also, you can add the escape sign: **!** in front of class to force it use **global space**, cssobj won't touch the name
+
+  **Notice**: When add **!** in `mapSel`, you should also add that in your source object
+
+  `{'.menu': { '.!nav': { color:'blue' } }}`
 
 
+### Simplify the map
+
+  Check below **helper lib** to simplify the code of `mapClass` and `mapSel`
+
+  - **Babel JSX** [babel-plugin-transform-cssobj-jsx](https://github.com/cssobj/babel-plugin-transform-cssobj-jsx)
+
+  - **Mithril** [cssobj-mithril](https://github.com/cssobj/cssobj-mithril)
+
+  - **More** is welcome
 
 
 
