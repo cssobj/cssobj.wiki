@@ -54,9 +54,9 @@ Think there's many function as value in your source object, cssobj can control t
 If we have below layout:
 
 ```html
-<div class="box1">
-<div class="box2">
-<div class="box3">
+<div class="box1"></div>
+<div class="box2"></div>
+<div class="box3"></div>
 ```
 
 The layout requirement:
@@ -73,14 +73,20 @@ obj = {
   '.box1':{
     $id:'box1',
     width:10,
-    height: function(prev,node,result) {return node.rawVal.width}
+    height: function(prev,node,result) {
+      return node.rawVal.width
+    }
   },
   '.box2':{
-    height: function(prev,node,result) {return result.ref.box1.rawVal.height + result.ref.box3.rawVal.height}
+    height: function(prev,node,result) {
+      return result.ref.box1.rawVal.height + result.ref.box3.rawVal.height
+    }
   },
   '.box3':{
     $id:'box3',
-    height: function(prev,node,result) {return result.ref.box1.rawVal.width*2}
+    height: function(prev,node,result) {
+      return result.ref.box1.rawVal.width*2
+    }
   }
 }
 
@@ -102,16 +108,22 @@ You can add **$order** directive (default value is **0**), to change there execu
   '.box1':{
     $id:'box1',  // default $order === 0
     width:10,
-    height: function(prev,node,result) {return node.rawVal.width}
+    height: function(prev,node,result) {
+      return node.rawVal.width
+    }
   },
   '.box2':{
     $order:2,
-    height: function(prev,node,result) {return result.ref.box1.rawVal.height + result.ref.box3.rawVal.height}
+    height: function(prev,node,result) {
+      return result.ref.box1.rawVal.height + result.ref.box3.rawVal.height
+    }
   },
   '.box3':{
     $id:'box3',
     $order:1,
-    height: function(prev,node,result) {return result.ref.box1.rawVal.width*2}
+    height: function(prev,node,result) {
+      return result.ref.box1.rawVal.width*2
+    }
   }
 }
 ```
