@@ -1,4 +1,5 @@
 
+
 In cssobj, if value type is **function**, then the function will be evaluated with signature:
 
 ```Javascript
@@ -93,7 +94,7 @@ obj = {
 cssobj(obj, {plugins: [defaultUnit('px')] })
 ```
 
-Above, `prev` is the previous value, after `defaultUnit` plugin, so it have `px` appended, `string` type
+Above, `prev` is the previous CSS value, after `defaultUnit` plugin, so it have `px` appended, `string` type
 
 `rawVal` is the value before `defaultUnit` plugin, so it will always keep as `number` type, ready for calculate
 
