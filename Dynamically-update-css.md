@@ -38,7 +38,7 @@ result.update({color:'blue'})  // color is now 'blue'
 
 ```
 
-## 2. Remove properties
+## 2. Delete/Remove properties
 
 You want to remove `'fontSize'` and `'lineHeight'`, code as below:
 
@@ -52,7 +52,7 @@ result.update()
 
 ```
 
-## 3. Add new properties
+## 3. Create/Add new properties
 
 You want to add `'float'` and `'clear'`.
 
@@ -64,7 +64,7 @@ obj.div.clear = 'both'
 result.update()
 ```
 
-## 4. Add new rules
+## 4. Create/Add new rules
 
 You want to add `':after'` rule, and `div span` rule
 
@@ -74,7 +74,7 @@ obj.div.span = { fontSize: '18px' }
 result.update()
 ```
 
-## 5. Replace rules
+## 5. Update/Replace rules
 
 You want to replace the whole rule
 
@@ -83,7 +83,7 @@ obj.div.span = { color: 'green', fontSize: '20px' }
 result.update()
 ```
 
-## 6. Remove rules
+## 6. Delete/Remove rules
 
 You want to remove `div span` rule
 
@@ -99,6 +99,17 @@ Although `cssobj` can manage everything, you read the rule in stylesheet
 ```javascript
 result.ref.div.omRule
 // => [CSSStyleRule]
+```
+
+## 8. Delete/Kill cssobj
+
+Currently, `cssobj` don't provide `result.destroy()` or similar method, you should manually destroy things:
+
+```javascript
+// remove <style> tag
+result.cssdom.parentNode.removeChild(el)
+// GC result
+result = null
 ```
 
 # All the above can use `function` instead:
@@ -127,4 +138,3 @@ obj.div.span.fontSize = function(v) {
  - `v.cooked` : Last valid css value for this property, that is: returns like `null` will ignored by **cssobj**
  - `v.node` : The current **virtual css** node generated from `cssobj-core`, commonly, you can check `node.prop` object for current rule's value
  - `v.result` : The **cssobj** result object
-
